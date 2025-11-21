@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/admin"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pending Trips</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let trip of pendingTrips">
+      <ion-label>
+        <h2>{{ trip.destinationName }}</h2>
+        <p>By: {{ trip.travellerName }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button color="success" (click)="approve(trip.id)">Approve</ion-button>
+        <ion-button color="danger" (click)="reject(trip.id)">Reject</ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+</ion-content>

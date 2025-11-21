@@ -1,0 +1,139 @@
+// Remove default padding to allow cards to span the full width
+ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+// Main container for the list of trip cards
+.feed-container {
+  padding: 8px;
+}
+
+// Styling for each individual trip card
+.trip-card {
+  margin: 0 8px 20px 8px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden; // Ensures the image corners are also rounded
+  background: var(--ion-card-background, #fff);
+}
+
+// Container for the image at the top of the card
+.card-image-container {
+  position: relative;
+  height: 220px;
+  background-color: var(--ion-color-light-shade); // A placeholder color while the image loads
+
+  ion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // Ensures the image covers the area without distortion
+  }
+}
+
+// Gradient overlay at the bottom of the image to make text readable
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+  color: white;
+
+  .destination-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .traveler-info {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 4px;
+
+    ion-icon {
+      margin-right: 6px;
+    }
+  }
+}
+
+// A stylish badge for featured trips
+.featured-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--ion-color-warning);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+  ion-icon {
+    margin-right: 5px;
+  }
+}
+
+// The main content area of the card below the image
+.card-content-area {
+  padding: 16px;
+
+  .caption {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ion-color-step-600, #666);
+    margin-bottom: 16px;
+  }
+}
+
+// A footer section for details like dates and ratings
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--ion-color-medium-shade);
+  border-top: 1px solid var(--ion-color-step-150, #e8e8e8);
+  padding-top: 12px;
+
+  .detail-item {
+    display: flex;
+    align-items: center;
+
+    ion-icon {
+      margin-right: 6px;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .rating {
+    ion-icon {
+      color: var(--ion-color-warning);
+    }
+  }
+}
+
+// Style for the "No Trips" message
+.no-trips-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh; // Take up most of the view height
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 4rem; // Large icon
+  }
+
+  p {
+    margin-top: 16px;
+    font-size: 1.1rem;
+  }
+}

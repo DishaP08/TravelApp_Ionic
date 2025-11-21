@@ -1,0 +1,79 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Destinations</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ng-container *ngIf="destinations$ | async as destinations; else loading">
+    <ion-list>
+      <ion-item button *ngFor="let dest of destinations" (click)="viewDetails(dest.id)">
+        <ion-thumbnail slot="start">
+          <img [src]="dest.imageUrl | safeImage" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ dest.name }}</h2>
+          <p>{{ dest.country }} - {{ dest.category }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-container>
+
+  <ng-template #loading>
+    <ion-list>
+      <ion-item *ngFor="let i of [1,2,3,4,5]">
+        <ion-thumbnail slot="start">
+          <ion-skeleton-text animated></ion-skeleton-text>
+        </ion-thumbnail>
+        <ion-label>
+          <h3>
+            <ion-skeleton-text animated style="width: 80%;"></ion-skeleton-text>
+          </h3>
+          <p>
+            <ion-skeleton-text animated style="width: 60%;"></ion-skeleton-text>
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-template>
+</ion-content>
+ -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Explore Destinations</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Use the async pipe to wait for destinations data -->
+  <ng-container *ngIf="destinations$ | async as destinations; else loading">
+    <div class="destination-grid">
+      <!-- Loop through each destination and create a styled card -->
+      <div 
+        *ngFor="let dest of destinations" 
+        class="destination-card" 
+        (click)="viewDetails(dest.id)"
+        role="button" 
+        tabindex="0"
+        [style.background-image]="'url(' + (dest.imageUrl | safeImage) + ')'"
+      >
+        <ion-img [src]="dest.imageUrl | safeImage" [alt]="dest.name"></ion-img>
+
+        <!-- Overlay for text content -->
+        <div class="card-overlay">
+          <h2 class="destination-name">{{ dest.name }}</h2>
+          <p class="destination-country">{{ dest.country }}</p>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Loading template with skeletons matching the new card design -->
+  <ng-template #loading>
+    <div class="destination-grid">
+      <div *ngFor="let i of [1,2,3,4,5,6]" class="skeleton-card">
+        <ion-skeleton-text animated></ion-skeleton-text>
+      </div>
+    </div>
+  </ng-template>
+</ion-content>

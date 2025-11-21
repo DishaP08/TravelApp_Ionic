@@ -1,0 +1,107 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Travel Feed</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadFeed($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <div *ngIf="feed$ | async as trips">
+    <ion-list *ngIf="trips.length > 0; else noTrips">
+      <ion-card *ngFor="let trip of trips">
+        <ion-img [src]="trip.imageUrl |safeImage"></ion-img>
+        <ion-card-header>
+          <ion-card-title>{{ trip.destinationName }}</ion-card-title>
+          <ion-icon 
+              *ngIf="trip.featured" 
+              name="star" 
+              color="warning" 
+              class="featured-icon"
+            ></ion-icon>
+          <ion-card-subtitle>By {{ trip.travellerName }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ trip.caption }}</p>
+          <ion-item lines="none">
+         <ion-label>Rating: {{ trip.rating }} / 5</ion-label>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+    </ion-list>
+    <ng-template #noTrips>
+        <div class="ion-padding ion-text-center">
+            <p>No trips have been approved yet. Check back later!</p>
+        </div>
+    </ng-template>
+  </div>
+</ion-content> -->
+
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Travel Feed</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <ion-refresher slot="fixed" (ionRefresh)="loadFeed($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="feed$ | async as trips">
+    <div *ngIf="trips.length > 0; else noTrips" class="feed-container">
+     
+      <div *ngFor="let trip of trips" class="trip-card">
+        
+        
+        <div class="card-image-container">
+          <ion-img [src]="trip.imageUrl | safeImage"></ion-img>
+          
+         
+          <div class="image-overlay">
+            <h2 class="destination-title">{{ trip.destinationName }}</h2>
+            <div class="traveler-info">
+              <ion-icon name="person-circle-outline"></ion-icon>
+              <span>{{ trip.travellerName }}</span>
+            </div>
+          </div>
+
+         
+          <div *ngIf="trip.featured" class="featured-badge">
+            <ion-icon name="star"></ion-icon>
+            <span>Featured</span>
+          </div>
+        </div>
+
+      
+        <div class="card-content-area">
+          <p class="caption" *ngIf="trip.caption">{{ trip.caption }}</p>
+          
+          
+          <div class="card-footer">
+            <div class="detail-item">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>{{ trip.startDate | date:'MMM d' }} - {{ trip.endDate | date:'MMM d, yyyy' }}</span>
+            </div>
+            <div class="detail-item rating">
+              <ion-icon name="star"></ion-icon>
+              <strong>{{ trip.rating }} / 5</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+   
+    <ng-template #noTrips>
+      <div class="no-trips-container">
+        <ion-icon name="compass-outline"></ion-icon>
+        <p>No trips have been approved yet. Check back later!</p>
+      </div>
+    </ng-template>
+  </div>
+</ion-content>

@@ -1,0 +1,105 @@
+// Set a light background for the whole page to make cards pop
+ion-content {
+  --background: var(--ion-color-light);
+}
+.eng{
+background-color: black;
+}
+// --- Stylish Stat Card ---
+.stat-card {
+  background: var(--ion-card-background, #fff);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  transition: transform 0.2s ease-in-out;
+
+  &:active {
+    transform: scale(0.98); // A nice press effect on mobile
+  }
+}
+
+.stat-icon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 16px;
+
+  // Dynamically set colors based on parent class
+  .stat-card.primary & {
+    background: var(--ion-color-primary-tint);
+    color: var(--ion-color-primary-shade);
+  }
+  .stat-card.secondary & {
+    background: var(--ion-color-secondary-tint);
+    color: var(--ion-color-secondary-shade);
+  }
+  .stat-card.warning & {
+    background: var(--ion-color-warning-tint);
+    color: var(--ion-color-warning-shade);
+  }
+  .stat-card.success & {
+    background: var(--ion-color-success-tint);
+    color: var(--ion-color-success-shade);
+  }
+  .stat-card.danger & {
+    background: var(--ion-color-danger-tint);
+    color: var(--ion-color-danger-shade);
+  }
+   .stat-card.tertiary & {
+    background: var(--ion-color-tertiary-tint);
+    color: var(--ion-color-tertiary-shade);
+  }
+}
+
+.stat-info {
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ion-color-dark-shade);
+  }
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--ion-color-medium-shade);
+  }
+}
+
+// --- Action List Section ---
+.action-list {
+  background: transparent; // Remove default list background
+  padding: 0 16px; // Match grid padding
+  margin-top: 8px;
+
+  .list-header {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 16px 0;
+    padding-left: 8px;
+  }
+}
+
+// Style each list item to look like a card
+ion-item.action-item {
+  --background: var(--ion-card-background, #fff);
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  margin-bottom: 12px;
+
+  ion-icon[slot="start"] {
+    font-size: 1.5rem;
+  }
+
+  ion-label {
+    font-weight: 500;
+  }
+}

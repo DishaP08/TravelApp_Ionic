@@ -1,0 +1,137 @@
+// --- Dynamic Header Styles ---
+ion-header {
+  // Removes the bottom border line on the header
+  &::after {
+    display: none;
+  }
+
+  ion-toolbar {
+    --background: transparent; // Start with a transparent toolbar
+    --color: white; // Start with white icons/text for the back button
+    transition: --background 0.3s ease-in-out;
+
+    // Class applied via [class.solid] in the HTML
+    &.solid {
+      --background: var(--ion-color-primary); // Becomes solid with the primary color
+    }
+  }
+}
+
+// --- Hero Section ---
+.hero-container {
+  height: 300px;
+  background-color: var(--ion-color-light-shade); // Placeholder color
+  position: relative;
+  
+  ion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// --- Main Content Area ---
+.content-container {
+  padding: 16px;
+  background: var(--ion-color-light);
+  // Negative margin pulls the content up over the hero image
+  margin-top: -30px; 
+  border-radius: 30px 30px 0 0; // Creates the curved top
+  position: relative;
+  z-index: 10;
+  min-height: calc(100% + 30px); // Ensures it fills the screen
+}
+
+// --- Header within the content area ---
+.content-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ion-color-step-200);
+  margin-bottom: 16px;
+  
+  .destination-name {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--ion-color-dark);
+  }
+
+  .country-info {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    color: var(--ion-color-medium-shade);
+    margin-top: 8px;
+
+    ion-icon {
+      margin-right: 8px;
+    }
+  }
+}
+
+// --- Info Chips/Tags ---
+// .info-chips {
+//   display: flex;
+//   gap: 10px;
+//   flex-wrap: wrap;
+//   margin-bottom: 24px;
+  
+//   ion-chip {
+//     --background: var(--ion-color-primary-tint);
+//     --color: var(--ion-color-primary-shade);
+  
+//     font-style: oblique;
+//    font-weight: bolder;
+//     font-display: block;
+
+//   }
+// }
+.info-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.info-chips ion-chip {
+  --background: var(--ion-color-primary-tint);
+  
+  color: #000000;
+  font-style: oblique;
+  
+  font-weight: bold;
+  font-display: block;
+}
+
+
+// --- Section Styling ---
+.content-section {
+  margin-bottom: 24px;
+  
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    color: var(--ion-color-dark-shade);
+
+    ion-icon {
+      margin-right: 10px;
+      color: var(--ion-color-primary);
+      font-palette: var(--color);
+    }
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ion-color-step-700);
+  }
+}
+
+// Loading spinner style
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}

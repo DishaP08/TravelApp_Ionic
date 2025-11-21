@@ -1,0 +1,107 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/destinations"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ destination?.name || 'Details' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="destination">
+    <ion-img [src]="destination.imageUrl || 'assets/placeholder.png'"></ion-img>
+    <ion-card-header>
+      <ion-card-title>{{ destination.name }}</ion-card-title>
+      <ion-card-subtitle>{{ destination.country }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>{{ destination.description }}</p>
+
+      <div class="ion-padding-top">
+        <ion-chip>
+          <ion-icon name="flag-outline"></ion-icon>
+          <ion-label>{{ destination.category }}</ion-label>
+        </ion-chip>
+        <ion-chip>
+          <ion-icon name="time-outline"></ion-icon>
+          <ion-label>Best time: {{ destination.bestTimeToVisit }}</ion-label>
+        </ion-chip>
+      </div>
+
+      <h3 class="ion-padding-top">Highlights</h3>
+      <p>{{ destination.highlights }}</p>
+    </ion-card-content>
+  </div>
+</ion-content> -->
+
+
+<ion-header mode="ios" class="ion-no-border">
+ 
+  <ion-toolbar [class.solid]="showToolbarBackground">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/destinations"></ion-back-button>
+    </ion-buttons>
+  
+    <ion-title *ngIf="showToolbarBackground">{{ destination?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" (ionScroll)="onScroll($event)" scrollEvents="true">
+  <div *ngIf="destination; else loading">
+    
+    
+    <div class="hero-container">
+      <ion-img [src]="destination.imageUrl | safeImage" [alt]="destination.name"></ion-img>
+    </div>
+
+   
+    <div class="content-container">
+      
+     
+      <div class="content-header">
+        <h1 class="destination-name">{{ destination.name }}</h1>
+        <div class="country-info">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ destination.country }}</span>
+        </div>
+      </div>
+
+    
+      <div class="info-chips">
+        <ion-chip>
+          <ion-icon name="flag-outline"></ion-icon>
+          <ion-label>{{ destination.category }}</ion-label>
+        </ion-chip>
+        <ion-chip>
+          <ion-icon name="time-outline"></ion-icon>
+          <ion-label>Best time: {{ destination.bestTimeToVisit }}</ion-label>
+        </ion-chip>
+      </div>
+
+     
+      <div class="content-section">
+        <h2 class="section-title">About this Destination</h2>
+        <p class="section-body">{{ destination.description }}</p>
+      </div>
+
+     
+      <div class="content-section" *ngIf="destination.highlights">
+        <h2 class="section-title">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          Highlights
+        </h2>
+        <p class="section-body">{{ destination.highlights }}</p>
+      </div>
+
+    </div>
+  </div>
+
+ 
+  <ng-template #loading>
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+    </div>
+  </ng-template>
+</ion-content>

@@ -1,0 +1,68 @@
+<!-- <ion-tabs>
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="feed" href="/tabs/feed">
+      <ion-icon name="compass-outline"></ion-icon>
+      <ion-label>Feed</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="destinations" href="/tabs/destinations">
+      <ion-icon name="map-outline"></ion-icon>
+      <ion-label>Destinations</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="my-trips" href="/tabs/my-trips">
+      <ion-icon name="briefcase-outline"></ion-icon>
+      <ion-label>My Trips</ion-label>
+    </ion-tab-button>
+    
+    
+    <ion-tab-button tab="admin" href="/tabs/admin" *ngIf="isAdmin()">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <ion-label>Admin</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs> -->
+
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+    <!-- This tab is visible to everyone -->
+    <ion-tab-button tab="feed" href="/tabs/feed">
+      <ion-icon name="compass-outline"></ion-icon>
+      <ion-label>Feed</ion-label>
+    </ion-tab-button>
+
+    <!-- This tab is also visible to everyone -->
+    <ion-tab-button tab="destinations" href="/tabs/destinations">
+      <ion-icon name="map-outline"></ion-icon>
+      <ion-label>Destinations</ion-label>
+    </ion-tab-button>
+
+    <!--
+      START OF FIX:
+      This tab is now ONLY visible to travelers (i.e., not admins).
+    -->
+    <!-- <ion-tab-button tab="my-trips" href="/tabs/my-trips" *ngIf="isTraveler$ | async">
+      <ion-icon name="briefcase-outline"></ion-icon>
+      <ion-label>My Trips</ion-label>
+    </ion-tab-button> -->
+    <ng-container *ngIf="isTraveler$ | async">
+      <ion-tab-button tab="my-trips" href="/tabs/my-trips">
+        <ion-icon name="briefcase-outline"></ion-icon>
+        <ion-label>My Trips</ion-label>
+      </ion-tab-button>
+      <ion-tab-button tab="dashboard" href="/tabs/dashboard">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+        <ion-label>Dashboard</ion-label>
+      </ion-tab-button>
+    </ng-container>
+    <!-- END OF FIX -->
+    
+    <!-- This tab is ONLY visible to admins -->
+    <ion-tab-button tab="admin" href="/tabs/admin" *ngIf="isAdmin$ | async">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <ion-label>Admin</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs>

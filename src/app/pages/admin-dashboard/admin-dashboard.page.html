@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Admin Dashboard</ion-title>
+    <ion-buttons class="eng" slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadDashboard($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="dashboardStats$ | async as stats; else loading">
+    <ion-grid>
+      <ion-row>
+        <!-- Total Users Stat Card -->
+        <ion-col size="6">
+          <div class="stat-card primary">
+            <div class="stat-icon"><ion-icon name="people-circle-outline"></ion-icon></div>
+            <div class="stat-info">
+              <div class="stat-value">{{ stats.totalUsers }}</div>
+              <div class="stat-label">Total Users</div>
+            </div>
+          </div>
+        </ion-col>
+
+        <!-- Total Trips Stat Card -->
+        <ion-col size="6">
+          <div class="stat-card secondary">
+            <div class="stat-icon"><ion-icon name="paper-plane-outline"></ion-icon></div>
+            <div class="stat-info">
+              <div class="stat-value">{{ stats.totalTrips }}</div>
+              <div class="stat-label">Total Trips</div>
+            </div>
+          </div>
+        </ion-col>
+
+        <!-- Pending Trips Stat Card -->
+        <ion-col size="6">
+          <div class="stat-card warning">
+            <div class="stat-icon"><ion-icon name="hourglass-outline"></ion-icon></div>
+            <div class="stat-info">
+              <div class="stat-value">{{ stats.pendingTrips }}</div>
+              <div class="stat-label">Pending Trips</div>
+            </div>
+          </div>
+        </ion-col>
+        
+        <!-- Approved Trips Stat Card -->
+        <ion-col size="6">
+          <div class="stat-card success">
+            <div class="stat-icon"><ion-icon name="checkmark-done-circle-outline"></ion-icon></div>
+            <div class="stat-info">
+              <div class="stat-value">{{ stats.approvedTrips }}</div>
+              <div class="stat-label">Approved</div>
+            </div>
+          </div>
+        </ion-col>
+        
+        <!-- Rejected Trips Stat Card -->
+        <ion-col size="6">
+          <div class="stat-card danger">
+            <div class="stat-icon"><ion-icon name="close-circle-outline"></ion-icon></div>
+            <div class="stat-info">
+              <div class="stat-value">{{ stats.rejectedTrips }}</div>
+              <div class="stat-label">Rejected</div>
+            </div>
+          </div>
+        </ion-col>
+
+        <!-- Featured Trips Stat Card -->
+        <ion-col size="6">
+          <div class="stat-card tertiary">
+            <div class="stat-icon"><ion-icon name="star-outline"></ion-icon></div>
+            <div class="stat-info">
+              <div class="stat-value">{{ stats.featuredTrips }}</div>
+              <div class="stat-label">Featured</div>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Management Actions List -->
+    <ion-list class="action-list">
+      <div class="list-header">Management</div>
+      <ion-item button routerLink="/admin/manage-trips" class="action-item" detail="false">
+        <ion-icon name="paper-plane-outline" slot="start" color="secondary"></ion-icon>
+        <ion-label>Manage All Trips</ion-label>
+        <ion-icon name="chevron-forward-outline" slot="end" color="medium"></ion-icon>
+      </ion-item>
+      <ion-item button routerLink="/admin/manage-destinations" class="action-item" detail="false">
+        <ion-icon name="map-outline" slot="start" color="tertiary"></ion-icon>
+        <ion-label>Manage Destinations</ion-label>
+        <ion-icon name="chevron-forward-outline" slot="end" color="medium"></ion-icon>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <ng-template #loading>
+    <div class="ion-text-center ion-padding">
+      <ion-spinner></ion-spinner>
+      <p>Loading Dashboard...</p>
+    </div>
+  </ng-template>
+
+</ion-content>

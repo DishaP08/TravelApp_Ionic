@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>{{ isEditMode ? 'Edit Trip' : 'Create Trip' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onCancel()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <ion-list>
+ 
+      <ion-item>
+        <ion-select label="Destination" labelPlacement="floating" formControlName="destinationId" required>
+          <ng-container *ngIf="destinations$ | async as destinations">
+            <ion-select-option *ngFor="let dest of destinations" [value]="dest.id">
+              {{ dest.name }}, {{ dest.country }}
+            </ion-select-option>
+          </ng-container>
+        </ion-select>
+      </ion-item>
+
+     
+      <ion-item>
+        <ion-label>Start Date</ion-label>
+        <ion-button id="open-start-date" fill="clear" slot="end" class="ion-text-capitalize">
+          {{ startDateControl.value | date: 'MMM d, yyyy' }}
+        </ion-button>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>End Date</ion-label>
+        <ion-button id="open-end-date" fill="clear" slot="end" class="ion-text-capitalize">
+          {{ endDateControl.value | date: 'MMM d, yyyy' }}
+        </ion-button>
+      </ion-item>
+
+     
+      <ion-item>
+        <ion-select label="Rating" labelPlacement="floating" formControlName="rating">
+          <ion-select-option [value]="1">1 Star</ion-select-option>
+          <ion-select-option [value]="2">2 Stars</ion-select-option>
+          <ion-select-option [value]="3">3 Stars</ion-select-option>
+          <ion-select-option [value]="4">4 Stars</ion-select-option>
+          <ion-select-option [value]="5">5 Stars</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Image URL" labelPlacement="floating" formControlName="imageUrl"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-textarea label="Caption" labelPlacement="floating" formControlName="caption" [autoGrow]="true"></ion-textarea>
+      </ion-item>
+      <ion-item>
+        <ion-textarea label="Highlights" labelPlacement="floating" formControlName="highlights" [autoGrow]="true"></ion-textarea>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" type="submit" [disabled]="form.invalid" class="ion-margin-top">
+      {{ isEditMode ? 'Update' : 'Create' }}
+    </ion-button>
+  </form>
+
+  
+  <ion-modal trigger="open-start-date" [keepContentsMounted]="true" #startDateModal>
+    <ng-template>
+      <ion-datetime
+        id="start-date"
+        presentation="date"
+        [value]="startDateControl.value"
+        (ionChange)="updateStartDate($event); startDateModal.dismiss()"
+      ></ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+ 
+  <ion-modal trigger="open-end-date" [keepContentsMounted]="true" #endDateModal>
+    <ng-template>
+      <ion-datetime
+        id="end-date"
+        presentation="date"
+        [value]="endDateControl.value"
+        (ionChange)="updateEndDate($event); endDateModal.dismiss()"
+      ></ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+
+</ion-content>

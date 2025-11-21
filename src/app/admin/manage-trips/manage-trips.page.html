@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/admin"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manage All Trips</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadTrips($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list>
+    <ion-item *ngFor="let trip of allTrips" [disabled]="trip.status === 'REJECTED'">
+      <ion-label>
+        <h2>{{ trip.destinationName }}</h2>
+        <p>By: {{ trip.travellerName }}</p>
+        <p>StartDate: {{trip.startDate}}</p>
+        <p>EndDate: {{trip.endDate}}</p>
+        <ion-chip [color]="trip.featured ? 'warning' : 'medium'">
+            <ion-icon [name]="trip.featured ? 'star' : 'star-outline'"></ion-icon>
+            <ion-label>{{ trip.featured ? 'Featured' : 'Not Featured' }}</ion-label>
+        </ion-chip>
+        <ion-chip [color]="trip.status === 'APPROVED' ? 'success' : (trip.status === 'PENDING' ? 'primary' : 'danger')">
+            {{ trip.status }}
+        </ion-chip>
+      </ion-label>
+
+      <ion-buttons slot="end">
+        <!-- Show Approve/Reject only for PENDING trips -->
+        <ng-container *ngIf="trip.status === 'PENDING'">
+          <ion-button fill="clear" color="success" (click)="approve(trip.id)">
+            <ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" (click)="reject(trip.id)">
+            <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+          </ion-button>
+        </ng-container>
+
+        <!-- Show Feature/Unfeature only for APPROVED trips -->
+        <ng-container *ngIf="trip.status === 'APPROVED'">
+          <ion-button fill="clear" color="warning" (click)="toggleFeature(trip)">
+            <ion-icon slot="icon-only" [name]="trip.featured ? 'star' : 'star-outline'"></ion-icon>
+          </ion-button>
+        </ng-container>
+      </ion-buttons>
+
+    </ion-item>
+  </ion-list>
+</ion-content>

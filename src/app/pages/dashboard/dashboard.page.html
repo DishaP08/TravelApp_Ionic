@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>My Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadDashboard($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="dashboardStats">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card color="secondary">
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ dashboardStats.totalTrips }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content class="ion-text-center">Total Trips</ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card color="warning">
+            <ion-card-header>
+              <ion-card-title class="ion-text-center">{{ dashboardStats.featuredTrips }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content class="ion-text-center">Featured Trips</ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Trips by Category</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+      
+        <ngx-charts-pie-chart
+          [view]="chartView"
+          [scheme]="colorScheme"
+          [results]="tripCategoryData"
+          [gradient]="gradient"
+          [legend]="showLegend"
+          [labels]="showLabels"
+          [doughnut]="isDoughnut"
+        >
+        </ngx-charts-pie-chart>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

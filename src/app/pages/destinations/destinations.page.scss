@@ -1,0 +1,83 @@
+// Set the background for the entire page
+ion-content {
+  --background: var(--ion-color-light);
+}
+
+// Create a responsive grid for the destination cards
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px; // Spacing between cards
+  padding: 16px;
+}
+
+// Styling for each individual destination card
+.destination-card {
+  position: relative; // Needed for the text overlay
+  height: 250px;
+  border-radius: 16px;
+  overflow: hidden; // Keeps the image inside the rounded corners
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+
+  // A subtle lift effect on hover (for web)
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  ion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // Ensures the image fills the card
+    transition: transform 0.3s ease-in-out;
+  }
+
+  // Zoom the image slightly on hover
+  &:hover ion-img {
+    transform: scale(1.05);
+  }
+}
+
+// The dark gradient overlay at the bottom of the card
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  color: #fff;
+  text-align: left;
+
+  .destination-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .destination-country {
+    font-size: 0.9rem;
+    margin: 4px 0 0 0;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// --- Skeleton Loading Styles ---
+
+// Match the skeleton layout to the new card grid
+.skeleton-card {
+  height: 250px;
+  background-color: var(--ion-color-light-shade);
+  border-radius: 16px;
+
+  ion-skeleton-text {
+    border-radius: 16px;
+    width: 100%;
+    height: 100%;
+  }
+}
